@@ -5,7 +5,9 @@
       "namespace": "android_app",
       "package_name": "io.github.devfath.pilsa",
       "sha256_cert_fingerprints": [
-        "24:50:58:FD:71:DA:04:E6:7D:76:AF:53:5C:24:99:26:21:50:1A:02:7C:B5:39:F4:56:B6:31:B7:FB:6D:9C:C8"
+        "24:50:58:FD:71:DA:04:E6:7D:76:AF:53:5C:24:99:26:21:50:1A:02:7C:B5:39:F4:56:B6:31:B7:FB:6D:9C:C8",
+        "17:6B:DD:0B:14:D5:32:34:53:A3:A8:78:28:6D:6E:E2:AB:E5:95:CA:EF:20:2A:B2:B6:1C:BB:AE:7E:8A:C6:7B",
+        "A1:E3:34:E0:19:4A:CF:52:1C:1D:06:94:E0:E4:B2:3A:E8:02:C3:C5:6D:41:E3:E5:35:F8:08:C4:71:21:22:46"
       ]
     }
   }
