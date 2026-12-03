@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>필사 · 하루 한 줄</title>
+<meta name="description" content="하루 한 줄, 종이에 손글씨로 따라 쓰는 필사 앱">
+<meta property="og:title" content="필사 · 하루 한 줄">
+<meta property="og:description" content="하루 한 줄, 종이에 손글씨로 따라 쓰는 필사 앱">
+<meta property="og:image" content="https://dev-fath.github.io/icon.png">
+<meta name="theme-color" content="#F3EBDD">
+<link rel="icon" href="/favicon.png">
+<link rel="stylesheet" href="/style.css">
+<!--
+  연습지 QR 딥링크 넘김 페이지 — https://dev-fath.github.io/p/?id=<문구 id>
+  앱이 깔린 안드로이드는 App Links 로 앱이 바로 열려 이 페이지를 보지 않는다. 여기 오는 것은 앱이 없거나,
+  도메인 검증 전이거나, 카카오톡 · 인스타그램처럼 링크를 앱으로 넘기지 않는 인앱 브라우저다.
+  「앱에서 열기」(intent://)는 검증 없이도 앱을 연다. 앱이 없으면 Play 로 간다(browser_fallback_url).
+-->
+</head>
+<body>
+<main>
+  <img class="stamp" src="/stamp.png" alt="필 도장" width="72" height="72">
+  <h1>필사</h1>
+  <p class="sub">하루 한 줄 손글씨 연습</p>
+  <hr class="rule">
+
+  <!-- 안드로이드: 앱이 있으면 앱에서, 없으면 Play -->
+  <section id="android" hidden>
+    <p class="msg" id="android-msg">필사가 깔려 있다면 앱에서 열고,<br>없다면 Google Play 에서 받아 주세요.</p>
+    <a class="btn primary open-app" href="#">앱에서 열기</a>
+    <a class="btn secondary play" href="#">Google Play 에서 받기</a>
+  </section>
+
+  <!-- 아이폰 · 아이패드: 아직 안드로이드만 -->
+  <section id="ios" hidden>
+    <p class="msg">안드로이드 먼저 나왔어요.<br>아이폰 앱은 준비하고 있어요.</p>
+    <a class="btn secondary play" href="#">Google Play 에서 보기</a>
+  </section>
+
+  <!-- PC 등 -->
+  <section id="desktop" hidden>
+    <p class="msg">안드로이드 폰에서 받을 수 있어요.</p>
+    <a class="btn primary play" href="#">Google Play 에서 받기</a>
+    <p class="note">연습지의 QR 을 폰 카메라로 비추면 바로 열려요.</p>
+  </section>
+
+  <noscript>
+    <a class="btn primary" href="https://play.google.com/store/apps/details?id=io.github.devfath.pilsa">Google Play 에서 받기</a>
+  </noscript>
+</main>
+<script>
+(function () {
+  var PKG = 'io.github.devfath.pilsa';
+  var PLAY = 'https://play.google.com/store/apps/details?id=' + PKG;
+  var ua = navigator.userAgent || '';
+  var android = /Android/i.test(ua);
+  var ios = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  // 링크를 앱으로 넘기지 않는 인앱 브라우저(카카오톡 · 인스타그램 · 페이스북 · 네이버 · 라인 · 밴드 · 다음 · WebView)
+  var inapp = /KAKAOTALK|Instagram|FBAN|FBAV|FB_IAB|NAVER\(inapp|Line\/|BAND\/|DaumApps|everytimeApp|; wv\)/i.test(ua);
+
+  // ?id=<문구 id> — 앱의 lib/config/deep_link.dart 와 같은 모양만 넘긴다(아니면 id 없이 — 앱 오늘 화면)
+  var m = location.search.match(/[?&]id=([a-z]{1,4}\d{1,6})(?:&|$)/i);
+  var path = '/p/' + (m ? '?id=' + m[1].toLowerCase() : '');
+
+  // 앱의 App Links 필터(https · 이 도메인 · /p/)가 받는다. 앱이 없으면 Play 로
+  var intent = 'intent://' + location.host + path + '#Intent;scheme=https;package=' + PKG +
+      ';S.browser_fallback_url=' + encodeURIComponent(PLAY) + ';end';
+
+  var i, links = document.querySelectorAll('a.play');
+  for (i = 0; i < links.length; i++) links[i].href = PLAY;
+  links = document.querySelectorAll('a.open-app');
+  for (i = 0; i < links.length; i++) links[i].href = intent;
+
+  function show(id) { document.getElementById(id).hidden = false; }
+  if (android) {
+    show('android');
+    // 일반 브라우저는 한 번 자동으로 앱 → 없으면 Play. 인앱 브라우저는 막히므로 단추만.
+    // 뒤로 와서 다시 보일 때는 되풀이하지 않는다.
+    if (!inapp) {
+      var tried = false;
+      try { tried = sessionStorage.getItem('pilsa-open') === path; sessionStorage.setItem('pilsa-open', path); } catch (e) {}
+      if (!tried) location.replace(intent);
+    } else {
+      document.getElementById('android-msg').innerHTML = '이 화면에서는 앱이 바로 열리지 않아요.<br>필사가 깔려 있다면 앱에서 열어 보세요.';
+    }
+  } else if (ios) {
+    show('ios');
+  } else {
+    show('desktop');
+  }
+})();
+</script>
+</body>
+</html>

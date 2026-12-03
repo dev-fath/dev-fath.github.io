@@ -1,0 +1,26 @@
+/* 필사 · 하루 한 줄 — 앱 종이색 · 잉크 · 도장 */
+:root {
+  --paper: #F3EBDD; --ink: #3B2A1E; --seal: #7A2E2E; --muted: #8B7A66; --faint: #D9CDB8;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--paper); color: var(--ink); }
+body {
+  min-height: 100vh; min-height: 100dvh; display: flex; align-items: center; justify-content: center;
+  padding: 32px 16px; font-family: "MaruBuri", "Nanum Myeongjo", "Noto Serif KR", "AppleMyungjo", serif;
+  -webkit-text-size-adjust: 100%;
+}
+main { width: 100%; max-width: 360px; text-align: center; }
+.stamp { width: 72px; height: 72px; transform: rotate(3deg); opacity: .92; }
+h1 { margin: 14px 0 4px; font-size: 28px; letter-spacing: .3em; padding-left: .3em; font-weight: 700; }
+.sub { margin: 0; color: var(--muted); font-size: 15px; letter-spacing: .08em; }
+.rule { width: 56px; height: 1px; background: var(--faint); margin: 28px auto; border: 0; }
+.msg { margin: 0 0 20px; font-size: 16px; line-height: 1.7; word-break: keep-all; }
+.btn {
+  display: block; width: 100%; padding: 15px 16px; border-radius: 10px; font: inherit; font-size: 16px;
+  text-decoration: none; letter-spacing: .04em; cursor: pointer;
+}
+.btn + .btn { margin-top: 10px; }
+.primary { background: var(--seal); color: #FBF7EF; border: 1px solid var(--seal); }
+.secondary { background: transparent; color: var(--ink); border: 1px solid var(--faint); }
+.note { margin: 18px 0 0; color: var(--muted); font-size: 13px; line-height: 1.6; word-break: keep-all; }
+[hidden] { display: none !important; }

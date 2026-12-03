@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "io.github.devfath.pilsa",
+      "sha256_cert_fingerprints": [
+        "24:50:58:FD:71:DA:04:E6:7D:76:AF:53:5C:24:99:26:21:50:1A:02:7C:B5:39:F4:56:B6:31:B7:FB:6D:9C:C8"
+      ]
+    }
+  }
+]
